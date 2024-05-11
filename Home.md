@@ -17,7 +17,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 ### Terminology
 * `URI` is a uniform resource identifier.
 * `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
-* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated with **deep linking**. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `simple.oauth:/oauth2/google` has `simple.oauth` scheme and `/oauth2/google` path. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
+* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated with **deep linking**. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `simple.oauth:/oauth2/apple` has `simple.oauth` scheme and `/oauth2/apple` path. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 * `OAuth` is [Open Authorization](https://oauth.net/) protocol.
 * Apple `Authorization Endpoint` is Apple OAuth service where users can safely sign in.
@@ -79,25 +79,19 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 
 ### Best practices
 * Call `AppleAuth.SignIn` with `caching: true` to return cached `UserInfo`.
-* Call `GoogleAuth.SignIn` with `caching: false` to request `UserInfo` from Google.
-* Call `AppleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`).
+* Call `AppleAuth.GetAccessToken` instead of `AppleAuth.SignIn` if you need an access token only (and don't need `UserInfo`).
 * You can use `AppleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null).
 * Disable debug logs for production by setting `AppleAuth.DebugLog = false`.
+* Check [Manual cancellation](https://github.com/hippogamesunity/SimpleAppleSignIn/wiki/Manual-cancellation) if needed.
 
 ### Security concerns
 * It's recommended to deploy your own website instead of `Authorization Middleware` to handle sensitive data. You can request `Authorization Middleware` source code (C# ASP.NET controller) as an example.
 * Another concern is storing p8 `Private Key` inside the app, and the solution is moving all code responsible for exchanging access tokens (`AppleAuth.PerformCodeExchange`) to your backend.
 * You can implement `id_token` [signature validation].(https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
 
-### Notes
-* Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email.
-* Don't use default credentials that come with the asset in production, they are for test purposes only and can be disabled/blocked.
-* You can use the same `iOS` credentials for Android, iOS, Windows and UWP.
-* Check [Manual cancellation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Manual-cancellation) if needed.
-
 ### Known issues
+* Apple only returns the user object the first time the user authorizes the app. Validate and persist this information from your app to your server. Subsequent authorization requests do not contain the user object, however, the user's email is provided in the identity token for all requests. For debugging, you can get user name again by visiting `Apple ID > Sign-In and Security > Sign in with Apple > Select app > Stop using Sign in with Apple`. Alternatively, Apple will return user name again after revoking access tokens.
 * When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
-* When using the loopback flow for **Editor and Windows (optional)**, HttpListener is blocking the main thread if `Run In Background` is unset. To avoid this, set `Run In Background` in `Player Settings`.
 * The App Store review team may reject your app if you don't use native SDK for `Sign in with Apple`.
 
 ### Support

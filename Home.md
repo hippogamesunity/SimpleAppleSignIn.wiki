@@ -87,7 +87,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 ### Security concerns
 * It's recommended to deploy your own website instead of `Authorization Middleware` to handle sensitive data. You can request `Authorization Middleware` source code (C# ASP.NET controller) as an example.
 * Another concern is storing p8 `Private Key` inside the app, and the solution is moving all code responsible for exchanging access tokens (`AppleAuth.PerformCodeExchange`) to your backend.
-* You can implement `id_token` [signature validation].(https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
+* You can implement `id_token` [signature validation](https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
 
 ### Known issues
 * Apple only returns the user object the first time the user authorizes the app. Validate and persist this information from your app to your server. Subsequent authorization requests do not contain the user object, however, the user's email is provided in the identity token for all requests. For debugging, you can get user name again by visiting `Apple ID > Sign-In and Security > Sign in with Apple > Select app > Stop using Sign in with Apple`. Alternatively, Apple will return user name again after revoking access tokens.

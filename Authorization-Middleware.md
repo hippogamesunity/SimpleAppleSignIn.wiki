@@ -8,6 +8,6 @@ Some platforms like Google or Facebook or X support deep links for `Redirect URI
 3. The app navigates a user to `Authorization Endpoint` where the user performs sign-in.
 4. `Authorization Endpoint` performs `OAuth Redirect` to `Authorization Middleware` and returns `state` and `code` in URL params. Some platforms may return additional data like `id_token` or user info.
 5. `Authorization Middleware` checks if `state` is valid (was previously initialized) and performs one of the following actions:
-* Redirecting received data with deep linking if `redirectUri` is not empty (for Android, iOS, macOS, UWP and Windows).
-* Temporary saves received data if `redirectUri` is empty (for WebGL and Editor). In this case the user is asked to return to the app manually, and the app will make a web request to `Authorization Middleware` to download data when activated.
+	- Redirecting received data with deep linking if `redirectUri` is not empty (for Android, iOS, macOS, UWP and Windows).
+	- Temporary saves received data if `redirectUri` is empty (for WebGL and Editor). In this case the user is asked to return to the app manually, and the app will make a web request to `Authorization Middleware` to download data when activated.
 

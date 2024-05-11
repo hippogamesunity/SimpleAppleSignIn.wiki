@@ -21,7 +21,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 * `OAuth` is [Open Authorization](https://oauth.net/) protocol.
 * Apple `Authorization Endpoint` is Apple OAuth service where users can safely sign in.
-* `Return URL`) is used by Apple `Authorization Endpoint` to safely return data to your website (like auth codes, access tokens).
+* `Redirect URI` (the same as `Return URL`) is used by Apple `Authorization Endpoint` to safely return data to your website (auth code, id token, user info).
 * `OAuth Redirect` is a process of passing parameters with `Redirect URI`, it's considered to be a more secure way to transfer data.
 * `Authorization Middleware` is my implementation of an intermediary between Apple and your app.
 

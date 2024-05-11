@@ -82,12 +82,12 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * Call `GoogleAuth.SignIn` with `caching: false` to request `UserInfo` from Google
 * Call `AppleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
 * You can use `AppleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
-* Disable debug logs for production by setting `GoogleAuth.DebugLog = false`
+* Disable debug logs for production by setting `AppleAuth.DebugLog = false`
 
 ### Security concerns
 * It's recommended to deploy your own website instead of `Authorization Middleware` to handle sensitive data. You can request `Authorization Middleware` source code (C# ASP.NET controller) as an example.
 * Another concern is storing p8 `Private Key` inside the app, and the solution is moving all code responsible for exchanging access tokens (`AppleAuth.PerformCodeExchange`) to your backend.
-* You can implement `id_token` signature validation ([more](https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
+* You can implement `id_token` [signature validation](https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
 
 ### Notes
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email

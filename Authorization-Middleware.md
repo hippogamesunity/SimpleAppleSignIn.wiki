@@ -3,7 +3,7 @@ Platforms that implement OAuth 2.0 can return date (like auth codes) by redirect
 Some platforms like Google or Facebook or X support deep links for `Redirect URI', so they can transfer auth codes directly to your app. Other platforms like Facebook or Telegram require `Redirect URI' to be `https` protocol, this means they can only return auth codes to websites. In this case we need `Authorization Middleware` that will handle redirect from `Authorization Endpoint` and forward data to your app (using deep linking or with a web request).
 
 ### How does it work?
-1. Create random unique `state` (which can be GUID). It will be also required for building `Authorization Endpoint` URL later.
+1. The app create random unique `state` (which can be GUID). It will be also required for building an URL to `Authorization Endpoint` later.
 2. Initialize `Authorization Middleware` with `state` and `redirectUri` (both values are temporary saved).
 3. The app navigates a user to `Authorization Endpoint` where the user performs sign-in.
 4. `Authorization Endpoint` performs `OAuth Redirect` to `Authorization Middleware` and returns `state` and `code` in URL params. Some platforms may return additional data like `id_token` or user info.

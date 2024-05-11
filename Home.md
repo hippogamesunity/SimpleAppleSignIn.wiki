@@ -42,7 +42,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 
 ### Setup steps
 1) Visit [App Store Connect](https://appstoreconnect.apple.com/), create a new account if needed
-2) Create a new app if needed (or use an existing app)
+2) Create a new app if needed, or use an existing app (I don't know sure if sign-in may work for unpublished apps)
 3) Visit [Apple Developer > Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list)
 4) Select your app and enable `Sign In with Apple` in `Capabilities` (configure if needed)
 5) Return to `Certificates, Identifiers & Profiles` and press `Register a new identifier`
@@ -84,19 +84,10 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * You can use `AppleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
 * Disable debug logs for production by setting `GoogleAuth.DebugLog = false`
 
-### Next steps (optional)
-* You can add extra access scopes in `Resources/GoogleAuthSettings.asset`
-* If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
-* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.IdToken` on your server (refer to `JWT` class for parsing and signature validation example)
-* For **Editor and Windows (optional)**, you can modify `StandaloneTemplate.html` (used by the loopback flow) to edit the message "Success! Please close the browser tab and return to the app."
-* For **Windows**, check [Settings for Windows](https://github.com/hippogamesunity/SimpleAppleSignIn/wiki/Settings-for-Windows)
-* For **WebGL**, consider deploying your own `Authorization Middleware`
-* You can use this asset with `async` methods, just refer to `GoogleAuthAsync.cs` for examples
-
-### Can I trust Authorization Middleware? Is it secure to use a 3rd party service?
-* `Authorization Middleware` can't exchange `code` for `access token` without knowing both `client secret` and `code verifier`. Only the app itself can exchange `code` for `access token`.
-* You can implement your own trusted  `Authorization Middleware`. Please feel free to request ASP.NET source codes from me.
-* You can hire me to setup your own trusted `Authorization Middleware`.
+### Security concerns
+* It's recommended to deploy your own website instead of `Authorization Middleware` to handle sensitive data. You can request `Authorization Middleware` source code (C# ASP.NET controller) as an example.
+* Another concern is storing p8 `Private Key` inside the app, and the solution is moving all code responsible for exchanging access tokens (`AppleAuth.PerformCodeExchange`) to your backend.
+* You can implement `id_token` signature validation ([more](https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
 
 ### Notes
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
@@ -105,18 +96,13 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * Check [Manual cancellation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Manual-cancellation) if needed
 
 ### Known issues
-* [AndroidManifest.xml workaround for Unity 2022](https://forum.unity.com/threads/deep-linking-in-unity-2022-the-app-is-restarted.1447300/)
-* Some web browsers may block deep links by default. Test on another device or browser if redirecting doesn't happen.
-* For security reasons Google allows OAuth in trusted browsers only. Requests from embedded browsers (web views) and emulators may be blocked.
 * When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
 * When using the loopback flow for **Editor and Windows (optional)**, HttpListener is blocking the main thread if `Run In Background` is unset. To avoid this, set `Run In Background` in `Player Settings`.
-* The App Store review team may reject your app with the reason "poor user experience" if you're using `Sign in with Google` as a primary method. Implement [Sign in with Apple](https://docs.unity.com/ugs/manual/authentication/manual/platform-signin-apple) as a primary method or implement the functionality to create user accounts inside the app.
+* The App Store review team may reject your app if you don't use native SDK for `Sign in with Apple`.
 
 ### Support
-* [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/FAQ-&-Troubleshooting)
 * [Discord](https://discord.gg/4ht2AhW)
 
 ### Links
-* For Mobile & Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
-* For WebGL: https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
-* Samples: https://github.com/googlesamples/oauth-apps-for-windows
+* [Request an authorization](https://developer.apple.com/documentation/sign_in_with_apple/request_an_authorization_to_the_sign_in_with_apple_server)
+* [Generate and validate tokens](https://developer.apple.com/documentation/sign_in_with_apple/generate_and_validate_tokens)

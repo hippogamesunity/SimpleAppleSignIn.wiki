@@ -4,7 +4,7 @@ Some platforms like Google or Facebook or X support deep links for `Redirect URI
 
 ### How does it work?
 1. The app creates random unique `state` (which can be GUID). It will be also required for building an URL to `Authorization Endpoint` later.
-2. Initialize `Authorization Middleware` with `state` and `redirectUri` (both values are temporary saved).
+2. The app initializes `Authorization Middleware` with `state` and `redirectUri` (both values are temporary saved).
 3. The app navigates a user to `Authorization Endpoint` where the user performs sign-in.
 4. `Authorization Endpoint` performs `OAuth Redirect` to `Authorization Middleware` and returns `state` and `code` in URL params. Some platforms may return additional data like `id_token` or user info.
 5. `Authorization Middleware` checks if `state` is valid (was previously initialized) and performs one of the following actions:

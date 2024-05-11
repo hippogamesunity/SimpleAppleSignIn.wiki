@@ -38,42 +38,50 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="simple.oauth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `simple.oauth` with your `Custom URI scheme`!
 * For **iOS and macOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`. In Xcode, make sure that the URL scheme is added ([Register your URL scheme](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app#Register-your-URL-scheme)).
 * For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `simple.oauth`), then enable `InternetClient` in `Capabilities`.
-* For **Windows**: refer to [Settings for Windows](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Settings-for-Windows) section
-* For **Editor**: Set `Allow downloads over HTTP = Always allowed` (Unity 2022+)
+* For **Windows**: refer to [Settings for Windows](https://github.com/hippogamesunity/SimpleAppleSignIn/wiki/Settings-for-Windows) section
 
 ### Setup steps
-1) Visit https://console.cloud.google.com/apis/credentials
-2) Create a new app if needed
-3) Create OAuth client ID
-	* For **Android, iOS, macOS, Windows and UWP**: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
-	* For **Editor and Windows (optional)**: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
-	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" (the URL of your published app) and "Authorized redirect URIs" (**SET** `Authorization Middleware` URL: `https://hippogames.dev/api/oauth/redirect`) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
-4) Copy `Client ID` (check if you didn't copy it with extra spaces)
-	* For **Windows, WebGL and Editor**: copy `Client secret` as well
-5) Configure `Resources/GoogleAuthSettings.asset`
-	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
-	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
-	* Check `Access Scopes` (`openid`, `email`, `profile` are required to get `UserInfo`)
+1) Visit [App Store Connect](https://appstoreconnect.apple.com/), create a new account if needed
+2) Create a new app if needed (or use an existing app)
+3) Visit [Apple Developer > Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list)
+4) Select your app and enable `Sign In with Apple` in `Capabilities` (configure if needed)
+5) Return to `Certificates, Identifiers & Profiles` and press `Register a new identifier`
+6) Select `Services IDs` and press `Continue`
+7) Fill `Description` and `Identifier` and press `Register`
+8) Return to `Certificates, Identifiers & Profiles` and select your service identifier
+9) Enable `Sign In with Apple` and press `Configure`
+10) Select `Primary App ID`, add `hippogames.dev` to `Domains and Subdomains`, add `https://hippogames.dev/api/oauth/apple_redirect` to `Return URLs` (later you can replace it with your website)
+11) Save changes
+12) Return to `Certificates, Identifiers & Profiles` and select the `Keys` section
+13) Perform `Register a New Key` with `Sign in with Apple` enabled and configured
+14) Download p8 private key
+15) Copy `Key ID` (10 digits)
+16) Copy `Team ID` at the bottom top (10 digits)
+17) Return to Unity and configure `Resources/AppleAuthSettings.asset`
+	- set `Client ID` which is `Identifier` from Step 7
+	- set `Team ID` from Step 16
+	- set `Private Key Id` from Step 15
+	- set `Private Key` (copy entire content of the p8 file downloaded in Step 14) 
+	- set `Custom URI Scheme` from Preconditions
 
 ### Checklist
 - [x] `Custom URI scheme` is picked, and it has a different value than `simple.oauth`
-- [x] `Custom URI scheme` is set in 3 places: [1] Google Cloud credentials (`Bundle ID`), [2] Resources/GoogleAuthSettings.asset, [3] your application manifest (AndroidManifest.xml for Android, `Supported URL schemes` for iOS, `Protocol` for UWP)
-- [x] `ClientId` is copied to Resources/GoogleAuthSettings.asset (check if you didn't paste it with **extra spaces**)
+- [x] `Custom URI scheme` is set in 3 places: [1] Apple service ID (`Return URLs`), [2] Resources/AppleAuthSettings.asset, [3] your application manifest (AndroidManifest.xml for Android, `Supported URL schemes` for iOS, `Protocol` for UWP)
+- [x] `Resources/AppleAuthSettings.asset` contains valid settings different from that come with the asset
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Create an instance of `GoogleAuth` and pass `GoogleAuthSettings` to the constructor
-3) Call `GoogleAuth.SignIn`
-4) Create `OnSignIn` callback as the first argument for `GoogleAuth.SignIn` to obtain `UserInfo`
+2) Create an instance of `AppleAuth`
+3) Call `AppleAuth.SignIn` or `AppleAuth.GetAccessToken`
+4) Create `OnSignIn` or `OnGetAccessToken` callbacks
 5) Build and test
 6) Write a review on the Asset Store :)
 
 ### Best practices
-* Call `GoogleAuth.SignIn` with `caching: true` to return cached `UserInfo`
+* Call `AppleAuth.SignIn` with `caching: true` to return cached `UserInfo`
 * Call `GoogleAuth.SignIn` with `caching: false` to request `UserInfo` from Google
-* Call `GoogleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
-* You can use `GoogleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
-* Call `GoogleAuth.SignOut` when 'Sign out` button is pressed (optional)
+* Call `AppleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
+* You can use `AppleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
 * Disable debug logs for production by setting `GoogleAuth.DebugLog = false`
 
 ### Next steps (optional)

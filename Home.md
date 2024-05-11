@@ -56,7 +56,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 13) Perform `Register a New Key` with `Sign in with Apple` enabled and configured
 14) Download p8 private key
 15) Copy `Key ID` (10 digits)
-16) Copy `Team ID` at the bottom top (10 digits)
+16) Copy `Team ID` at the top right (10 digits)
 17) Return to Unity and configure `Resources/AppleAuthSettings.asset`
 	- set `Client ID` which is `Identifier` from Step 7
 	- set `Team ID` from Step 16

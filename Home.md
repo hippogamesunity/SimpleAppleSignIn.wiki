@@ -89,7 +89,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
 * Validate `JSON Web Token (JWT)` encoded in `TokenResponse.IdToken` on your server (refer to `JWT` class for parsing and signature validation example)
 * For **Editor and Windows (optional)**, you can modify `StandaloneTemplate.html` (used by the loopback flow) to edit the message "Success! Please close the browser tab and return to the app."
-* For **Windows**, check [Settings for Windows](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Settings-for-Windows)
+* For **Windows**, check [Settings for Windows](https://github.com/hippogamesunity/SimpleAppleSignIn/wiki/Settings-for-Windows)
 * For **WebGL**, consider deploying your own `Authorization Middleware`
 * You can use this asset with `async` methods, just refer to `GoogleAuthAsync.cs` for examples
 

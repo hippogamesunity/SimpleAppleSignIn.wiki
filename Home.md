@@ -100,3 +100,4 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 ### Links
 * [Request an authorization](https://developer.apple.com/documentation/sign_in_with_apple/request_an_authorization_to_the_sign_in_with_apple_server)
 * [Generate and validate tokens](https://developer.apple.com/documentation/sign_in_with_apple/generate_and_validate_tokens)
+* [JWT.io](https://jwt.io/)

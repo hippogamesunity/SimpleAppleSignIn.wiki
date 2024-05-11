@@ -30,7 +30,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 - Users perform sign-in using their login and password
 - Apple `Authorization Endpoint` redirects users to `Return URL` (which is `Authorization Middleware`) and provides an authorization `code` (which can be later exhanged `access_token`), `id_token` (if requested) and user info like `first_name`, `last_name` and `email` (if requested and only once at first sign-in)
 - `Authorization Middleware` transmits `code` and user info to your app (using deep linking when possible)
-- The app exchanges `code` for `access token` (and may receive `id_token` as well)
+- The app exchanges `code` for `access token` (and may receive `id_token` as well) by creating JWT signed with p8 private key (ES256)
 
 ### Preconditions
 * For **Android, iOS, macOS, Windows and UWP** (platforms that support deep linking): **COME UP WITH** your `Custom URI scheme` (or `Protocol`). It MUST contain the period symbol `.` and small alphanumeric symbols only (no spaces, no undercores). In my example it is `simple.oauth`, but it can be ` jelly.bean` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).

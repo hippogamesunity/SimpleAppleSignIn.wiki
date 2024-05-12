@@ -28,7 +28,7 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 ### Understanding how it works
 - Your app navigates users to Apple `Authorization Endpoint` in a web browser
 - Users perform sign-in using their login and password
-- Apple `Authorization Endpoint` redirects users to `Return URL` (which is `Authorization Middleware`) and provides an authorization `code` (which can be later exhanged for `access_token`), `id_token` (if requested) and user info like `first_name`, `last_name` and `email` (if requested and only once at first sign-in)
+- Apple `Authorization Endpoint` redirects users to `Return URL` (which is `Authorization Middleware`) and provides an authorization `code` (which can be later exchanged for `access_token`), `id_token` (if requested) and user info like `first_name`, `last_name` and `email` (if requested and only once at first sign-in)
 - `Authorization Middleware` transmits `code` and user info to your app (using deep linking when possible)
 - The app exchanges `code` for `access token` (and may receive `id_token` as well) by creating JWT signed with p8 private key (ES256)
 

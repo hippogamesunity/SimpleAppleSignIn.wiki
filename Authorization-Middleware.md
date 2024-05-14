@@ -11,3 +11,5 @@ Some platforms like Google or Facebook or X support deep links for `Redirect URI
 	- Redirects received data with deep linking if `redirectUri` is not empty (for Android, iOS, macOS, UWP and Windows).
 	- Temporary saves received data if `redirectUri` is empty (for WebGL and Editor). In this case the user is asked to return to the app manually, and the app will make a web request to `Authorization Middleware` to download data when activated.
 
+Feel free to refer to our [source codes](https://github.com/hippogamesunity/SimpleSignIn/blob/main/Scripts/OAuthController.cs).
+

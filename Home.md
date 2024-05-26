@@ -90,8 +90,8 @@ The asset provides [Sign in with Apple] using OAuth 2.0 for Android, iOS, Window
 * You can implement `id_token` [signature validation](https://developer.apple.com/documentation/sign_in_with_apple/fetch_apple_s_public_key_for_verifying_token_signature).
 
 ### Known issues
+* [Common issues](https://github.com/hippogamesunity/SimpleSignIn/wiki/Common-issues)
 * Apple only returns the user object the first time the user authorizes the app. Validate and persist this information from your app to your server. Subsequent authorization requests do not contain the user object, however, the user's email is provided in the identity token for all requests ([more info](https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_js/configuring_your_webpage_for_sign_in_with_apple#3331292)). For debugging, you can get user name again by visiting `Apple ID > Sign-In and Security > Sign in with Apple > Select app > Stop using Sign in with Apple`. Alternatively, Apple will return user name again after revoking access tokens.
-* When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
 * The App Store review team may reject your app if you don't use native SDK for `Sign in with Apple`.
 * `BouncyCastle.Crypto.dll` is used to create JWT signed with ES256 (`client_secret` required for making API calls). This results in build size overhead. No .NET alternatives found yet.
 * Validating `id_token` signature is not implemented yet. `BouncyCastle.Crypto.dll` can be used for this.
